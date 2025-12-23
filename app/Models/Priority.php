@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class PriorityModel extends Model
+class Priority extends Model
 {
     protected $table = 'priorities';
     protected $fillable = [

@@ -1,11 +1,12 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api\Auth;
 
+use App\Http\Controllers\Controller;
 use App\Models\Repair;
 use App\Models\Status;
 use App\Models\Customer;
-use App\Models\Inventory;
+use App\Models\Inventory;       
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -17,7 +18,7 @@ class DashboardController extends Controller
 
     public function index()
     {
-        $activeStatuses = Status::whereIn('name', ['pending', 'In progress', 'new'])
+        $activeStatuses = Status::whereIn('name', ['pending', 'In-progress', 'new'])
             ->pluck('id');
         $completedStatus = Status::where('name', 'completed')
             ->pluck('id')
@@ -68,8 +69,18 @@ class DashboardController extends Controller
             ->get();
 
         // dd($stats, $recent_repairs, $completed_repairs, $pending_pickup_repairs, $picked_repairs);
-        return view('dashboard', compact('stats', 'recent_repairs', 'completed_repairs', 'pending_pickup_repairs', 'picked_repairs'));
-        
-
+        // return view('dashboard', compact('stats', 'recent_repairs', 'completed_repairs', 'pending_pickup_repairs', 'picked_repairs'));
+        return response()->json([
+            'success' => true,
+            'code' => 200,
+            'data' => [
+                'stats' => $stats,
+                'recent_repairs' => $recent_repairs,
+                'completed_repairs' => $completed_repairs,
+                'pending_pickup_repairs' => $pending_pickup_repairs,
+                'picked_repairs' => $picked_repairs,
+            ],
+            'message' => 'Dashboard data retrieved successfully'
+        ], 200);
     }
 }

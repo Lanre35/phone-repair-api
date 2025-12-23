@@ -1,22 +1,24 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api\Auth;
 
-use App\Models\Phone;
+use App\Http\Controllers\Controller;
+use App\Models\Phone;;
 use App\Models\PhoneModel;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-
 
 class PhoneController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
         $brands = Phone::simplePaginate(3);
-        return view('phones.add-phone-name',compact('brands'));
+        return response()->json([
+            'success' => true,
+            'code' => 200,
+            'brands' => $brands,
+            'message' => 'Phone brands retrieved successfully.'
+        ]);
+        // return view('phones.add-phone-name', compact('brands'));
     }
 
     /**
@@ -47,7 +49,13 @@ class PhoneController extends Controller
 
 
 
-        return redirect()->route('add-phone-name.index')->with('success', 'Phone added successfully.');
+        // return redirect()->route('add-phone-name.index')->with('success', 'Phone added successfully.');
+        return response()->json([
+            'success' => true,
+            'code' => 201,
+            'brand' => $save,
+            'message' => 'Phone brand created successfully.'
+        ]);
     }
 
     /**
@@ -57,8 +65,14 @@ class PhoneController extends Controller
     {
         $show = Phone::findOrFail($id);
         $model = PhoneModel::findOrFail($id);
-        return view('phones.show-phone', compact('show','model'));
-
+        // return view('phones.show-phone', compact('show', 'model'));
+        return response()->json([
+            'success' => true,
+            'code' => 200,
+            'brand' => $show,
+            'model' => $model,
+            'message' => 'Phone brand retrieved successfully.'
+        ]);
     }
 
     /**
@@ -66,8 +80,8 @@ class PhoneController extends Controller
      */
     public function edit(int $id)
     {
-        $edit = Phone::findOrFail($id);
-        return view('phones.phone-edit', compact('edit'));
+        // $edit = Phone::findOrFail($id);
+        // return view('phones.phone-edit', compact('edit'));
     }
 
     /**
@@ -83,7 +97,13 @@ class PhoneController extends Controller
         // dd('okk');
         $update->update($validation);
 
-        return redirect('phones')->with('success','Updated successful');
+        // return redirect('phones')->with('success', 'Updated successful');
+        return response()->json([
+            'success' => true,
+            'code' => 200,
+            'brand' => $update,
+            'message' => 'Phone brand updated successfully.'
+        ]);
     }
 
     /**
@@ -93,6 +113,11 @@ class PhoneController extends Controller
     {
         $delete = Phone::findOrFail($id);
         $delete->delete();
-        return redirect()->back()->with('success', 'Phone deleted successfully.');
+        // return redirect()->back()->with('success', 'Phone deleted successfully.');
+        return response()->json([
+            'success' => true,
+            'code' => 200,
+            'message' => 'Phone brand deleted successfully.'
+        ]);
     }
 }

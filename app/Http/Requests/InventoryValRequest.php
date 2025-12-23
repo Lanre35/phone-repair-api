@@ -28,14 +28,14 @@ class InventoryValRequest extends FormRequest
         }
         return [
             'part_name' => 'required|string|max:255',
-            'skuId' => 'required|string|max:100|unique:inventories,skuId',
-            'categoryId' => 'required|nullable|string|max:100',
+            'skuId' => 'required|numeric|unique:inventories,skuId',
+            'categoryId' => 'required|nullable|numeric',
             'stock_quantity' => 'required|integer|min:0',
             'cost_price' => 'required|numeric|min:0',
             'selling_price' => 'required|numeric|min:0',
             'min_stock' => 'nullable|integer|min:0',
             'description' => 'nullable|string',
-            'device_model_id' => 'required|exists:phone_models,id'
+            'device_model_id' => 'required|numeric|exists:phone_models,id',
         ];
     }
 
@@ -45,11 +45,9 @@ class InventoryValRequest extends FormRequest
             'skuId' => [
                 'required',
                 'numeric',
-                'max:100',
-                'string',
                 Rule::unique('inventories', 'skuId')->ignore($inventory->id),
             ],
-            'categoryId' => 'required|nullable|string|max:100'|'exists:products,id',
+            'categoryId' => 'required|nullable|numeric|exists:products,id',
             'stock_quantity' => 'required|integer|min:0',
             'cost_price' => 'required|numeric|min:0',
             'selling_price' => 'required|numeric|min:0',
